@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $r\\ge 3$, let $\\mathcal{H}_i=\\mathbb{C}^{d_i}$ with arbitrary positive integers $d_i$, and let $\\mathcal{H}=\\bigotimes_{i=1}^r \\mathcal{H}_i$.",
+      "id": "finite-complex-spaces",
+      "lean_fragment": "  ∀ (n : ℕ) (d : Fin n → ℕ), 3 ≤ n → (∀ i, 0 < d i) →\n    let Basis := (i : Fin n) → Fin (d i)\n    ∀ (j : Fin n) (W : Matrix Basis Basis ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite tensor product described below, every block-positive operator $W$, and every retained factor $j$, is",
+      "id": "operator-and-retained-factor",
+      "lean_fragment": "    ∀ (j : Fin n) (W : Matrix Basis Basis ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an operator $W$ on $\\mathcal{H}$, block positivity means that\n$$\n\\left\\langle x_1\\otimes\\cdots\\otimes x_r,\\; W(x_1\\otimes\\cdots\\otimes x_r)\\right\\rangle \\in [0,\\infty)\n\\quad\\text{for every }x_i\\in\\mathcal{H}_i.\n$$",
+      "id": "block-positivity",
+      "lean_fragment": "      (∀ x : (i : Fin n) → Fin (d i) → ℂ,\n        let productVector : Basis → ℂ := fun p => ∏ i : Fin n, x i (p i)\n        0 ≤ star productVector ⬝ᵥ (W *ᵥ productVector)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "W+I_1\\otimes\\cdots\\otimes I_{j-1}\\otimes \\operatorname{Tr}_{\\ne j}(W)\\otimes I_{j+1}\\otimes\\cdots\\otimes I_r \\succeq 0 \\, ?\n$$\nHere the second term acts by the retained partial trace on the $j$th factor and by the identity on every other factor.\n\n## Source or original work\n\nFrederik vom Ende and Simon Cichy, Simple Sufficient Criteria for Optimality of Entanglement Witnesses (2025 preprint). Section Four, page twelve, the third follow-up question and its continuation at the top of the right column.\n\n## Definitions and assumptions\n\nLet $r\\ge 3$, let $\\mathcal{H}_i=\\mathbb{C}^{d_i}$ with arbitrary positive integers $d_i$, and let $\\mathcal{H}=\\bigotimes_{i=1}^r \\mathcal{H}_i$. For an operator $W$ on $\\mathcal{H}$, block positivity means that\n$$\n\\left\\langle x_1\\otimes\\cdots\\otimes x_r,\\; W(x_1\\otimes\\cdots\\otimes x_r)\\right\\rangle \\in [0,\\infty)\n\\quad\\text{for every }x_i\\in\\mathcal{H}_i.\n$$\nWrite $I_i$ for the identity on $\\mathcal{H}_i$. For each $j\\in\\{1,\\ldots,r\\}$, $\\operatorname{Tr}_{\\ne j}$ is the unnormalized partial trace over all factors other than $\\mathcal{H}_j$.",
+      "id": "lifted-partial-trace",
+      "lean_fragment": "      let liftedMarginal : Matrix Basis Basis ℂ := fun p q =>\n        (∏ i ∈ Finset.univ.erase j, if p i = q i then (1 : ℂ) else 0) *\n          (∑ t : Basis, if t j = p j then W t (Function.update t j (q j)) else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite tensor product described below, every block-positive operator $W$, and every retained factor $j$, is\n$$\nW+I_1\\otimes\\cdots\\otimes I_{j-1}\\otimes \\operatorname{Tr}_{\\ne j}(W)\\otimes I_{j+1}\\otimes\\cdots\\otimes I_r \\succeq 0 \\, ?\n$$\nHere the second term acts by the retained partial trace on the $j$th factor and by the identity on every other factor.",
+      "id": "positive-semidefinite-shift",
+      "lean_fragment": "      let liftedMarginal : Matrix Basis Basis ℂ := fun p q =>\n        (∏ i ∈ Finset.univ.erase j, if p i = q i then (1 : ℂ) else 0) *\n          (∑ t : Basis, if t j = p j then W t (Function.update t j (q j)) else 0)\n      (W + liftedMarginal).PosSemidef",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c941818958d8c08de644055d791911a2de8d1e04",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the authors’ positivity question for each finite product of at least three positive dimensional complex spaces. It tests block positivity on all fully product vectors and represents the unnormalized partial trace in coordinates.",
+      "credit": "Frederik vom Ende and Simon Cichy posed the multipartite question in the conclusion of their preprint. In Corollary One they proved positivity of both single factor partial trace shifts in bipartite systems.",
+      "motivation": "The bipartite kernel criterion uses operators that are positive semidefinite after the partial trace is added back on one factor. The authors ask whether this positivity extends to systems with three or more factors.",
+      "statement": "For every finite tensor product described below, every block-positive operator $W$, and every retained factor $j$, is\n$$\nW+I_1\\otimes\\cdots\\otimes I_{j-1}\\otimes \\operatorname{Tr}_{\\ne j}(W)\\otimes I_{j+1}\\otimes\\cdots\\otimes I_r \\succeq 0 \\, ?\n$$\nHere the second term acts by the retained partial trace on the $j$th factor and by the identity on every other factor.",
+      "title": "Is the partial trace shift of a multipartite block-positive operator positive semidefinite?"
+    },
+    "zh": {
+      "contribution": "形式化涵盖每个由至少三个正维复空间构成的有限张量积和每个保留因子。块正性检验所有全乘积向量，坐标求和表示通常的未归一化偏迹。",
+      "credit": "弗雷德里克·冯·恩德与西蒙·西希在预印本结语中提出多体问题。他们在同一篇预印本的推论一中证明了二体情形下两个单因子偏迹移位的半正定性。",
+      "motivation": "二体核判据使用的算子在加回单因子偏迹后是半正定的。原作者询问这一半正定性在含三个或更多因子的系统中是否仍成立。",
+      "statement": "对满足下列假设的任意有限张量积、任意块正算子 $W$ 和任意保留因子 $j$，是否总有\n$$\nW+I_1\\otimes\\cdots\\otimes I_{j-1}\\otimes \\operatorname{Tr}_{\\ne j}(W)\\otimes I_{j+1}\\otimes\\cdots\\otimes I_r \\succeq 0 \\, ?\n$$\n第二项在第 $j$ 个因子上作用为保留下来的偏迹，在其余每个因子上作用为恒等算子。",
+      "title": "多体块正算子的偏迹移位是否半正定"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-011542-78F2-MultipartiteBlockPositivePartialTraceShift",
+  "review_scope": {
+    "boundary_cases": "Three factors and dimension one are allowed. When the retained factor is first or last, the tensor of identities on the empty side is omitted. A traced factor of dimension one contributes a single coordinate.",
+    "correspondence": {
+      "conclusion": "The sum of the operator and its lifted retained partial trace is positive semidefinite. Lean expresses the affirmative proposition of the yes-or-no question.",
+      "correspondence": "The product vector has coordinates obtained by multiplying local coordinates. The partial trace keeps the selected row and column coordinates and sums over common coordinates elsewhere. Identity matrix entries lift the retained marginal back to the full product.",
+      "definitions": "The factors are finite complex coordinate spaces. Block positivity requires real nonnegative expectation on every fully product vector. The unnormalized partial trace contracts equal row and column coordinates on the factors being traced out.",
+      "hypotheses": "At least three local spaces have arbitrary positive integer dimensions. The retained factor and the block-positive input operator are universally quantified.",
+      "reviewer": "site-review-8Af0_hMyTNhkzQd_71SwuCAN5XJR12ieQNGzU-5GS9g",
+      "scope": "The source isolates positivity in the third follow-up. The ensuing question concerns the shifted kernel and optimality. Corollary One establishes the preceding bipartite result.",
+      "source_statement": "The third follow-up on page twelve asks whether every multipartite block-positive operator becomes positive semidefinite after adding the partial trace retained on one factor, inserted with identities on the other factors."
+    },
+    "dependencies": "The usual partial trace and the product vector test come from the source preliminaries. The Lean target imports Mathlib and directly defines the finite sums, products and matrix operations.",
+    "domains": "The tensor product has a finite number of factors. Each factor is a positive dimensional complex space and the full matrix is indexed by tuples of local standard basis indices.",
+    "nonvacuity": "All local bases are nonempty and each system has retained positions. Both the zero operator and the identity satisfy the block positivity hypothesis.",
+    "preparer": "site-publication-c941818958d8c08de644055d791911a2de8d1e04",
+    "reviewer": "site-review-8Af0_hMyTNhkzQd_71SwuCAN5XJR12ieQNGzU-5GS9g",
+    "source_sha256": "9ea4bc65cc537050bd84d3233f95467c7a0c790fd846e223b5ba7c67b192ea41",
+    "target_digest": "ece69738b9ffe790e62dba753e7ed89b50adfef037235c8e1792e99e38af6472"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Frederik vom Ende",
+      "Simon Cichy"
+    ],
+    "locator": "Section Four, page twelve, the third follow-up question and its continuation at the top of the right column.",
+    "path": "README.md",
+    "prior_credit": "Frederik vom Ende and Simon Cichy posed the multipartite positivity question. In Corollary One on page seven of the same preprint, they proved positivity of both partial trace shifts for bipartite block-positive operators.",
+    "revision": "c941818958d8c08de644055d791911a2de8d1e04",
+    "sha256": "9ea4bc65cc537050bd84d3233f95467c7a0c790fd846e223b5ba7c67b192ea41"
+  },
+  "source_digest": "9ea4bc65cc537050bd84d3233f95467c7a0c790fd846e223b5ba7c67b192ea41",
+  "sources": {
+    "README.md": {
+      "sha256": "9ea4bc65cc537050bd84d3233f95467c7a0c790fd846e223b5ba7c67b192ea41"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (d : Fin n → ℕ), 3 ≤ n → (∀ i, 0 < d i) →\n    let Basis := (i : Fin n) → Fin (d i)\n    ∀ (j : Fin n) (W : Matrix Basis Basis ℂ),\n      (∀ x : (i : Fin n) → Fin (d i) → ℂ,\n        let productVector : Basis → ℂ := fun p => ∏ i : Fin n, x i (p i)\n        0 ≤ star productVector ⬝ᵥ (W *ᵥ productVector)) →\n      let liftedMarginal : Matrix Basis Basis ℂ := fun p q =>\n        (∏ i ∈ Finset.univ.erase j, if p i = q i then (1 : ℂ) else 0) *\n          (∑ t : Basis, if t j = p j then W t (Function.update t j (q j)) else 0)\n      (W + liftedMarginal).PosSemidef\n",
+    "state": "preparing",
+    "target_digest": "ece69738b9ffe790e62dba753e7ed89b50adfef037235c8e1792e99e38af6472"
+  },
+  "target_id": "proposition"
+}
