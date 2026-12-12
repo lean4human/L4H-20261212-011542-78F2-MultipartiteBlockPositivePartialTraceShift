@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-011542-78F2-MultipartiteBlockPositivePartialTraceShift",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite tensor product described below, every block-positive operator $W$, and every retained factor $j$, is\n$$\nW+I_1\\otimes\\cdots\\otimes I_{j-1}\\otimes \\operatorname{Tr}_{\\ne j}(W)\\otimes I_{j+1}\\otimes\\cdots\\otimes I_r \\succeq 0 \\, ?\n$$\nHere the second term acts by the retained partial trace on the $j$th factor and by the identity on every other factor.",
+          "title": "Is the partial trace shift of a multipartite block-positive operator positive semidefinite?",
+          "value": "The question tests whether the partial trace shift used in the bipartite kernel criterion stays positive semidefinite for block-positive operators on finite systems with three or more factors."
+        },
+        "zh": {
+          "statement": "对满足下列假设的任意有限张量积、任意块正算子 $W$ 和任意保留因子 $j$，是否总有\n$$\nW+I_1\\otimes\\cdots\\otimes I_{j-1}\\otimes \\operatorname{Tr}_{\\ne j}(W)\\otimes I_{j+1}\\otimes\\cdots\\otimes I_r \\succeq 0 \\, ?\n$$\n第二项在第 $j$ 个因子上作用为保留下来的偏迹，在其余每个因子上作用为恒等算子。",
+          "title": "多体块正算子的偏迹移位是否半正定",
+          "value": "此问检验二体核判据中的偏迹移位，在具有三个或更多因子的有限维系统中，是否仍能把每个块正算子移为半正定算子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Frederik vom Ende",
+          "Simon Cichy"
+        ],
+        "locator": "Section Four, page twelve, the third follow-up question and its continuation at the top of the right column.",
+        "path": "README.md",
+        "prior_credit": "Frederik vom Ende and Simon Cichy posed the multipartite positivity question. In Corollary One on page seven of the same preprint, they proved positivity of both partial trace shifts for bipartite block-positive operators.",
+        "revision": "c941818958d8c08de644055d791911a2de8d1e04",
+        "sha256": "9ea4bc65cc537050bd84d3233f95467c7a0c790fd846e223b5ba7c67b192ea41"
+      },
+      "state": "preparing",
+      "target_digest": "ece69738b9ffe790e62dba753e7ed89b50adfef037235c8e1792e99e38af6472"
+    }
+  }
 }
