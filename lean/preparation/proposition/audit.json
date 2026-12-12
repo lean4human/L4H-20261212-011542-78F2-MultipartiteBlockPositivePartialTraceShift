@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Three factors and dimension one are included. The positive dimension assumption excludes dimension zero.",
+      "clause": "finite-complex-spaces",
+      "conclusion": "The product basis indexes the square complex operator on which the partial trace shift is tested.",
+      "definitions": "The product basis selects a standard coordinate of the local complex space at each factor position.",
+      "dependencies": "The target uses Mathlib finite types, dependent functions and complex matrices to represent the spaces.",
+      "hypotheses": "The factor count is at least three and every local dimension is strictly positive.",
+      "nonvacuity": "Three one dimensional factors already give a nonempty product basis with a valid retained index.",
+      "quantifiers": "The quantifiers range over every number of factors at least three and every family of positive local dimensions.",
+      "scope_and_credit": "The finite dimensional multipartite setting appears in the third follow-up paragraph of the authors’ conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The retained position may be first, last or a factor of dimension one.",
+      "clause": "operator-and-retained-factor",
+      "conclusion": "The question asks for positive semidefiniteness for each retained position and each qualifying operator.",
+      "definitions": "A retained position is a factor index, and the operator is a complex matrix on the full product basis.",
+      "dependencies": "Finite indices and the dependent product basis give the matrix domain using Mathlib.",
+      "hypotheses": "The operator condition in the subsequent implication is block positivity on the full product split.",
+      "nonvacuity": "A retained position exists in each system, and identity matrices satisfy the operator condition.",
+      "quantifiers": "All retained positions and all complex matrices on the product basis are quantified after choosing the dimensions.",
+      "scope_and_credit": "The arbitrary retained position and block-positive input come from the authors’ page twelve question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero local vectors give zero expectation. The quantifier includes vectors of all norms.",
+      "clause": "block-positivity",
+      "conclusion": "The product expectation condition is the antecedent for positive semidefiniteness of the shifted operator.",
+      "definitions": "Coordinate multiplication forms the product vector, and the conjugated dot product against its matrix image is the expectation.",
+      "dependencies": "The encoding uses the Mathlib complex order, finite products, matrix action and the conjugated dot product.",
+      "hypotheses": "Complex nonnegativity requires zero imaginary part and a nonnegative real part, as does membership in the real nonnegative interval.",
+      "nonvacuity": "For the identity, the expectation is the squared norm of the product vector and is real and nonnegative.",
+      "quantifiers": "One vector is universally and independently chosen in each local space to form the product vector.",
+      "scope_and_credit": "This is the full product extension of the page three definition. The separate negative pairing on that page characterizes entanglement witnesses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A discarded factor of dimension one contributes a single summation value, and either endpoint may be retained.",
+      "clause": "lifted-partial-trace",
+      "conclusion": "The matrix is the unnormalized partial trace on the retained factor, inserted with identity on every other factor.",
+      "definitions": "The retained coordinate of the row is fixed, and the corresponding column coordinate is updated. The identity factor entries enforce equality on the discarded factors when lifting.",
+      "dependencies": "Mathlib provides the finite sums, identity entry products and single-coordinate update used by this direct definition.",
+      "hypotheses": "The retained position belongs to the finite factor set. Every factor has a well defined finite coordinate set.",
+      "nonvacuity": "Each tuple of discarded coordinates gives exactly one summation index with the retained row coordinate fixed.",
+      "quantifiers": "For every pair of entries the sum runs over the choices of a common coordinate tuple on all discarded factors.",
+      "scope_and_credit": "The ordinary partial trace is specified on page two, and the authors place the retained operator at the selected position on page twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues are allowed in the conclusion, and the same inequality is used for one dimensional factors.",
+      "clause": "positive-semidefinite-shift",
+      "conclusion": "The affirmative universal proposition matches the question. A single admissible failure would refute that proposition.",
+      "definitions": "The sum adds the lifted retained marginal to the original operator. Positive semidefiniteness tests real nonnegative expectation on every full tensor-space vector.",
+      "dependencies": "Mathlib matrix positive semidefiniteness includes the Hermitian condition, which follows by polarization from real expectation on every complex vector.",
+      "hypotheses": "The input hypothesis is the nonnegative expectation on fully product vectors used in the source.",
+      "nonvacuity": "For identity input the shifted operator is a positive scalar multiple of the identity in every permitted system.",
+      "quantifiers": "Positive semidefiniteness is asserted for all permitted system sizes, retained positions and block-positive operators.",
+      "scope_and_credit": "Frederik vom Ende and Simon Cichy explicitly ask this positivity subquestion on page twelve and then ask about a possible relation to optimality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f7519807ae0343118145d29b144c03a73c0fa4abf9a9eec0e7f2d0d85b3bd894",
+  "repository": "lean4human/L4H-20261212-011542-78F2-MultipartiteBlockPositivePartialTraceShift",
+  "reviewer_operation": "site-review-8Af0_hMyTNhkzQd_71SwuCAN5XJR12ieQNGzU-5GS9g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The right column of page twelve explicitly asks whether the single factor partial trace shift of every multipartite block-positive operator is positive semidefinite. The manuscript and Lean target capture the finite local spaces, the quantifier over the retained factor and input operator, the product expectation test, the unnormalized trace with the identity insertion and the positive semidefinite conclusion. The same passage asks a separate question about the shifted kernel and optimality. Corollary One establishes the bipartite result.",
+  "source_digest": "9ea4bc65cc537050bd84d3233f95467c7a0c790fd846e223b5ba7c67b192ea41",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "此问检验二体核判据中的偏迹移位，在具有三个或更多因子的有限维系统中，是否仍能把每个块正算子移为半正定算子。"
         }
       },
+      "review": {
+        "boundary_cases": "Three factors and dimension one are allowed. When the retained factor is first or last, the tensor of identities on the empty side is omitted. A traced factor of dimension one contributes a single coordinate.",
+        "correspondence": {
+          "conclusion": "The sum of the operator and its lifted retained partial trace is positive semidefinite. Lean expresses the affirmative proposition of the yes-or-no question.",
+          "correspondence": "The product vector has coordinates obtained by multiplying local coordinates. The partial trace keeps the selected row and column coordinates and sums over common coordinates elsewhere. Identity matrix entries lift the retained marginal back to the full product.",
+          "definitions": "The factors are finite complex coordinate spaces. Block positivity requires real nonnegative expectation on every fully product vector. The unnormalized partial trace contracts equal row and column coordinates on the factors being traced out.",
+          "hypotheses": "At least three local spaces have arbitrary positive integer dimensions. The retained factor and the block-positive input operator are universally quantified.",
+          "reviewer": "site-review-8Af0_hMyTNhkzQd_71SwuCAN5XJR12ieQNGzU-5GS9g",
+          "scope": "The source isolates positivity in the third follow-up. The ensuing question concerns the shifted kernel and optimality. Corollary One establishes the preceding bipartite result.",
+          "source_statement": "The third follow-up on page twelve asks whether every multipartite block-positive operator becomes positive semidefinite after adding the partial trace retained on one factor, inserted with identities on the other factors."
+        },
+        "dependencies": "The usual partial trace and the product vector test come from the source preliminaries. The Lean target imports Mathlib and directly defines the finite sums, products and matrix operations.",
+        "domains": "The tensor product has a finite number of factors. Each factor is a positive dimensional complex space and the full matrix is indexed by tuples of local standard basis indices.",
+        "evidence": {
+          "audit_sha256": "6727ac20470052f1bd680d95aace11e4373d1dea9c1147b1f45788fefc7cba11",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f7519807ae0343118145d29b144c03a73c0fa4abf9a9eec0e7f2d0d85b3bd894"
+        },
+        "nonvacuity": "All local bases are nonempty and each system has retained positions. Both the zero operator and the identity satisfy the block positivity hypothesis.",
+        "preparer": "site-publication-c941818958d8c08de644055d791911a2de8d1e04",
+        "reviewer": "site-review-8Af0_hMyTNhkzQd_71SwuCAN5XJR12ieQNGzU-5GS9g",
+        "source_sha256": "9ea4bc65cc537050bd84d3233f95467c7a0c790fd846e223b5ba7c67b192ea41",
+        "target_digest": "ece69738b9ffe790e62dba753e7ed89b50adfef037235c8e1792e99e38af6472"
+      },
       "source": {
         "authors": [
           "Frederik vom Ende",
@@ -35,7 +59,7 @@
         "revision": "c941818958d8c08de644055d791911a2de8d1e04",
         "sha256": "9ea4bc65cc537050bd84d3233f95467c7a0c790fd846e223b5ba7c67b192ea41"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ece69738b9ffe790e62dba753e7ed89b50adfef037235c8e1792e99e38af6472"
     }
   }
